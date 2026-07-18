@@ -1,6 +1,6 @@
  "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { 
   Stethoscope, 
@@ -65,8 +65,9 @@ const streams = [
   }
 ];
 
-// Framer Motion Animation Variants
-const containerVariants = {
+// ================= UPDATED HERE =================
+// TypeScript ko batane ke liye `: Variants` add kar diya gaya hai
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -74,7 +75,7 @@ const containerVariants = {
   }
 };
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: { 
     opacity: 1, 
@@ -82,6 +83,7 @@ const cardVariants = {
     transition: { type: "spring", stiffness: 100, damping: 15 }
   }
 };
+// ================================================
 
 export default function CourseStreams() {
   return (
@@ -143,8 +145,6 @@ export default function CourseStreams() {
                 key={stream.id}
                 variants={cardVariants}
                 whileHover={{ y: -8, scale: 1.01 }}
-                // ================= UPDATED HERE =================
-                // Added border-[2px] border-gray-200 to make it a distinct block
                 className="group rounded-[24px] bg-white border-[2px] border-gray-200 p-8 flex flex-col justify-between shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(41,28,82,0.08)] hover:border-[#FF2A5F]/50 transition-all duration-300 cursor-pointer"
               >
                 <div>
@@ -160,7 +160,7 @@ export default function CourseStreams() {
                     </span>
                   </div>
 
-                  {/* Title & Description (Original colors returned) */}
+                  {/* Title & Description */}
                   <h3 className="text-[1.35rem] font-extrabold text-[#291C52] mb-3 group-hover:text-[#FF2A5F] transition-colors">
                     {stream.title}
                   </h3>
@@ -169,7 +169,7 @@ export default function CourseStreams() {
                   </p>
                 </div>
 
-                {/* Bottom Row: Read More Action Button (Original colors returned) */}
+                {/* Bottom Row: Read More Action Button */}
                 <div className="pt-5 border-t border-[#EAEAF9] group-hover:border-[#FF2A5F]/20 transition-colors">
                   <Link 
                     href={stream.link}
