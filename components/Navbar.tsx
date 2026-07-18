@@ -1,4 +1,4 @@
-"use client";
+ "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,24 +17,32 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
+  // Handle Scroll efficiently
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close menu on route change
+  // Close menu instantly on route change (without setTimeout)
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
-      setIsOpen(false);
-    }, 0);
-
-    return () => window.clearTimeout(timeoutId);
+    setIsOpen(false);
   }, [pathname]);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  }, [isOpen]);
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         scrolled
           ? "bg-[#e31c23] border-b border-white/20 shadow-lg shadow-[#e31c23]/30"
           : "bg-[#e31c23]/95 backdrop-blur-xl border-b border-white/10"
@@ -42,37 +50,32 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-
-          {/* Logo — clicking goes to home */}
-          <Link href="/" className="flex-shrink-0 flex items-center gap-3 group">
-            <motion.div
-              whileHover={{ rotate: [0, -5, 5, 0], scale: 1.08 }}
-              transition={{ duration: 0.5 }}
-              className="relative"
-            >
-              {/* Glow ring on hover */}
+          
+          {/* Logo */}
+          <Link href="/" className="flex-shrink-0 flex items-center gap-3 group" onClick={() => setIsOpen(false)}>
+            <div className="relative transition-transform duration-300 hover:scale-105">
               <div className="absolute inset-0 rounded-full bg-white/30 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <img
                 src="/logo.png"
                 alt="K2 Education Group Logo"
-                className="h-14 w-14 rounded-full object-cover relative z-10 border-2 border-white/20 shadow-lg"
+                className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover relative z-10 border-2 border-white/20 shadow-lg"
               />
-            </motion.div>
+            </div>
             <div className="text-white font-bold leading-tight">
-              <div className="text-lg sm:text-xl tracking-wider">K2 EDUCATION GROUP</div>
-              <div className="text-[0.55rem] text-white/70 uppercase tracking-widest hidden sm:block">
+              <div className="text-base sm:text-lg lg:text-xl tracking-wider">K2 EDUCATION GROUP</div>
+              <div className="text-[0.5rem] sm:text-[0.55rem] text-white/70 uppercase tracking-widest hidden sm:block">
                 Unit of Rehablito Charitable Foundation
               </div>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-2 lg:gap-4">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 group ${
+                className={`relative px-3 lg:px-4 py-2 rounded-lg text-sm lg:text-base font-medium transition-colors duration-200 group ${
                   pathname === link.href
                     ? "text-white font-bold"
                     : "text-white/80 hover:text-white"
@@ -89,36 +92,21 @@ export default function Navbar() {
             ))}
 
             <Link href="/apply">
-  <motion.button
-    whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(255,255,255,0.3)" }}
-    whileTap={{ scale: 0.96 }}
-    className="ml-3 bg-white text-[#e31c23] hover:bg-gray-100 px-6 py-2.5 rounded-full font-semibold transition-all duration-300 text-sm shadow-lg"
-  >
-    Apply Now →
-  </motion.button>
-</Link>
+              <button className="ml-2 lg:ml-4 bg-white text-[#e31c23] hover:bg-gray-100 px-5 lg:px-6 py-2.5 rounded-full font-semibold transition-transform hover:scale-105 active:scale-95 text-sm lg:text-base shadow-lg hover:shadow-white/20">
+                Apply Now →
+              </button>
+            </Link>
           </div>
 
-          {/* Mobile Hamburger */}
+          {/* Mobile Hamburger (Optimized with CSS instead of Framer Motion) */}
           <div className="flex md:hidden">
-            <motion.button
-              whileTap={{ scale: 0.9 }}
+            <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-white hover:text-gray-200 p-2 rounded-lg hover:bg-white/10 transition-colors"
+              className="text-white p-2 focus:outline-none transition-transform active:scale-95"
               aria-label="Toggle menu"
             >
-              <AnimatePresence mode="wait">
-                {isOpen ? (
-                  <motion.div key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                    <X size={24} />
-                  </motion.div>
-                ) : (
-                  <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                    <Menu size={24} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.button>
+              {isOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
           </div>
         </div>
       </div>
@@ -128,48 +116,47 @@ export default function Navbar() {
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
+            animate={{ opacity: 1, height: "100vh" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden overflow-hidden bg-[#e31c23]/98 backdrop-blur-xl border-t border-white/10"
+            className="md:hidden fixed top-20 left-0 w-full bg-[#e31c23] border-t border-white/10 overflow-y-auto pb-24"
           >
-            <div className="px-4 pt-3 pb-5 space-y-1">
+            <div className="flex flex-col px-4 pt-6 space-y-4">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.07 }}
+                  transition={{ delay: i * 0.05 }}
                 >
                   <Link
                     href={link.href}
-                    className={`flex items-center px-4 py-3 rounded-xl text-base font-medium transition-all duration-200 ${
+                    onClick={() => setIsOpen(false)} // Instant close on click
+                    className={`flex items-center px-4 py-4 rounded-xl text-lg font-medium transition-all duration-200 ${
                       pathname === link.href
                         ? "bg-white/20 text-white font-bold"
-                        : "text-white/80 hover:bg-white/10 hover:text-white"
+                        : "text-white/90 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     {link.label}
                     {pathname === link.href && (
-                      <span className="ml-auto w-2 h-2 rounded-full bg-white" />
+                      <span className="ml-auto w-2.5 h-2.5 rounded-full bg-white shadow-sm" />
                     )}
                   </Link>
                 </motion.div>
               ))}
+              
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.07 }}
-                className="pt-2"
+                transition={{ delay: navLinks.length * 0.05 }}
+                className="pt-4 mt-2 border-t border-white/10"
               >
-               <Link href="/apply" className="block">
-  <motion.button
-    whileTap={{ scale: 0.97 }}
-    className="w-full bg-white text-[#e31c23] px-6 py-3.5 rounded-xl font-bold text-base shadow-lg transition-all"
-  >
-    Apply Now →
-  </motion.button>
-</Link>
+                <Link href="/apply" onClick={() => setIsOpen(false)}>
+                  <button className="w-full bg-white text-[#e31c23] px-6 py-4 rounded-xl font-bold text-lg shadow-lg active:scale-95 transition-transform">
+                    Apply Now →
+                  </button>
+                </Link>
               </motion.div>
             </div>
           </motion.div>

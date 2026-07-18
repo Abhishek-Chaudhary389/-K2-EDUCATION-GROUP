@@ -1,4 +1,4 @@
-"use client";
+ "use client";
 
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -11,15 +11,15 @@ import {
   ArrowRight 
 } from "lucide-react";
 
-// Streams data with accurate counts from your brochures
+// Streams data with updated Premium Light Theme Colors
 const streams = [
   {
     id: "paramedical",
     title: "Paramedical",
     count: 17,
     icon: Stethoscope,
-    color: "from-blue-500/20 to-cyan-500/20",
-    iconColor: "text-blue-500",
+    iconBg: "bg-[#49B5E7]/15", // Soft Blue BG
+    iconColor: "text-[#49B5E7]",
     desc: "Job-oriented health programs including Lab Technician, X-Ray, and Veterinary Assistant diplomas.",
     link: "/courses?stream=paramedical"
   },
@@ -28,8 +28,8 @@ const streams = [
     title: "Computer & IT",
     count: 16,
     icon: Laptop,
-    color: "from-indigo-500/20 to-purple-500/20",
-    iconColor: "text-indigo-500",
+    iconBg: "bg-[#9D71F6]/15", // Soft Purple BG
+    iconColor: "text-[#9D71F6]",
     desc: "Master hardware, networking, software development, web application design, and accounting tools.",
     link: "/courses?stream=computer-it"
   },
@@ -38,8 +38,8 @@ const streams = [
     title: "Electrical & Mechanical",
     count: 21,
     icon: Settings,
-    color: "from-amber-500/20 to-orange-500/20",
-    iconColor: "text-orange-500",
+    iconBg: "bg-[#F4C542]/20", // Soft Yellow BG
+    iconColor: "text-[#F5B50A]", // Darker yellow for text
     desc: "Industrial training in Electrician skills, AC refrigeration, and multi-wheeler mechanics.",
     link: "/courses?stream=electrical-mechanical"
   },
@@ -48,8 +48,8 @@ const streams = [
     title: "Fire & Safety",
     count: 9,
     icon: Flame,
-    color: "from-[#d61115]/20 to-rose-500/20",
-    iconColor: "text-[#d61115]",
+    iconBg: "bg-[#FF2A5F]/10", // Soft Red BG
+    iconColor: "text-[#FF2A5F]",
     desc: "Certified programs focusing on industrial safety execution, fire-fighting techniques, and protection management.",
     link: "/courses?stream=fire-safety"
   },
@@ -58,7 +58,7 @@ const streams = [
     title: "Teacher Training",
     count: 5,
     icon: GraduationCap,
-    color: "from-emerald-500/20 to-teal-500/20",
+    iconBg: "bg-emerald-500/15", // Soft Emerald BG
     iconColor: "text-emerald-500",
     desc: "Advanced training modules for early childhood care, yoga specialization, and physical education.",
     link: "/courses?stream=teacher-training"
@@ -79,18 +79,19 @@ const cardVariants = {
   visible: { 
     opacity: 1, 
     y: 0,
-    transition: { type: "spring" as const, stiffness: 100, damping: 15 }
+    transition: { type: "spring", stiffness: 100, damping: 15 }
   }
 };
 
 export default function CourseStreams() {
   return (
-    <section className="py-24 bg-[#0a192f] relative overflow-hidden">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500bg-[#d61115]px] /5 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[300px] h-[300px] bg-blue-600/5 blur-[100px] rounded-full pointer-events-none" />
+    <section className="py-24 bg-[#F8F8FF] relative overflow-hidden antialiased selection:bg-[#FF2A5F] selection:text-white">
+      
+      {/* Decorative Pastel Background Elements */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#EBEBFC] to-transparent rounded-bl-full -z-10 opacity-70 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-[#FCE7EC] to-transparent rounded-tr-full -z-10 opacity-70 blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
         
         {/* Animated Main Heading Section */}
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -99,9 +100,9 @@ export default function CourseStreams() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-block mb-3 px-4 py-1.5 rounded-full bg-[#d61115]/10 border border-[#d61115]/20"
+            className="inline-block mb-4 px-5 py-2 rounded-full bg-[#FF2A5F]/10 border border-[#FF2A5F]/20"
           >
-            <span className="text-[#d61115] font-semibold tracking-wide text-xs uppercase sm:text-sm">
+            <span className="text-[#FF2A5F] font-bold tracking-wider text-xs uppercase sm:text-sm">
               Our Disciplines
             </span>
           </motion.div>
@@ -111,9 +112,9 @@ export default function CourseStreams() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1, duration: 0.6 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4"
+            className="text-[2.2rem] sm:text-4xl md:text-[3.2rem] font-extrabold text-[#291C52] tracking-tight leading-[1.15] mb-5"
           >
-            Five Streams, <span className="text-[#d61115] relative inline-block">One Summit</span>
+            Five Streams, <span className="text-[#FF2A5F] relative inline-block">One Summit</span>
           </motion.h2>
 
           <motion.p
@@ -121,13 +122,13 @@ export default function CourseStreams() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3, duration: 0.5 }}
-            className="text-base sm:text-lg text-gray-400 font-medium leading-relaxed"
+            className="text-base sm:text-lg text-[#838096] font-medium leading-relaxed max-w-2xl mx-auto"
           >
             Choose from over 60 job-oriented programs across five career-focused departments designed to secure your professional future.
           </motion.p>
         </div>
 
-        {/* Responsive Grid System */}
+        {/* Responsive Grid System for Cards */}
         <motion.div 
           variants={containerVariants}
           initial="hidden"
@@ -141,40 +142,41 @@ export default function CourseStreams() {
               <motion.div
                 key={stream.id}
                 variants={cardVariants}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="group relative rounded-2xl bg-[#172a45] border border-gray-800/60 p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-xl hover:border-[#d61115]/30 transition-colors duration-300"
+                whileHover={{ y: -8, scale: 1.01 }}
+                // ================= UPDATED HERE =================
+                // Added border-[2px] border-gray-200 to make it a distinct block
+                className="group rounded-[24px] bg-white border-[2px] border-gray-200 p-8 flex flex-col justify-between shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(41,28,82,0.08)] hover:border-[#FF2A5F]/50 transition-all duration-300 cursor-pointer"
               >
-                {/* Dynamic Gradient Background Glow on Hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${stream.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
-
                 <div>
                   {/* Top Row: Icon and Course Count Badge */}
                   <div className="flex justify-between items-start mb-6">
-                    <div className={`p-4 rounded-xl bg-gray-900/40 border border-gray-800 group-hover:border-transparent transition-colors`}>
-                      <IconComponent className={`h-7 w-7 ${stream.iconColor}`} />
+                    {/* Soft colored background for icons */}
+                    <div className={`p-4 rounded-2xl ${stream.iconBg} transition-transform duration-300 group-hover:scale-110`}>
+                      <IconComponent className={`h-7 w-7 ${stream.iconColor}`} strokeWidth={2.5} />
                     </div>
-                    <span className="text-xs font-bold tracking-wider uppercase px-3 py-1.5 rounded-md bg-gray-900/60 text-gray-300 border border-gray-800 group-hover:border-gray-700">
+                    {/* Light Badge */}
+                    <span className="text-[11px] font-bold tracking-wider uppercase px-3.5 py-1.5 rounded-full bg-[#F6F6FD] text-[#6C6788] border border-[#EAEAF9] group-hover:text-[#291C52] transition-colors">
                       {stream.count} Courses
                     </span>
                   </div>
 
-                  {/* Title & Description */}
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-red-400 transition-colors">
+                  {/* Title & Description (Original colors returned) */}
+                  <h3 className="text-[1.35rem] font-extrabold text-[#291C52] mb-3 group-hover:text-[#FF2A5F] transition-colors">
                     {stream.title}
                   </h3>
-                  <p className="text-sm text-gray-400 leading-relaxed mb-6">
+                  <p className="text-[14px] text-[#838096] font-medium leading-relaxed mb-6">
                     {stream.desc}
                   </p>
                 </div>
 
-                {/* Bottom Row: Read More Action Button */}
-                <div className="pt-2 border-t border-gray-800/50 group-hover:border-transparent">
+                {/* Bottom Row: Read More Action Button (Original colors returned) */}
+                <div className="pt-5 border-t border-[#EAEAF9] group-hover:border-[#FF2A5F]/20 transition-colors">
                   <Link 
                     href={stream.link}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-[#d61115] transition-colors"
+                    className="inline-flex items-center gap-2 text-[15px] font-bold text-[#291C52] group-hover:text-[#FF2A5F] transition-colors"
                   >
                     Read More 
-                    <ArrowRight className="h-4 w-4 transform group-hover:translate-x-1.5 transition-transform" />
+                    <ArrowRight className="h-4 w-4 transform group-hover:translate-x-1.5 transition-transform" strokeWidth={2.5} />
                   </Link>
                 </div>
               </motion.div>
