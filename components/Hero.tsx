@@ -26,9 +26,15 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
           className="w-full lg:w-[55%] flex flex-col items-center lg:items-start text-center lg:text-left z-10"
         >
-          {/* Main Heading */}
-          <h1 className="text-4xl sm:text-6xl lg:text-[4.5rem] font-extrabold text-[#281D52] leading-[1.15] lg:leading-[1.1] tracking-tight">
-            Educating with <br className="hidden sm:block" /> Heart and Care
+          {/* Main Heading - Updated with DARKER multi-colors word by word */}
+          <h1 className="text-4xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[1.15] lg:leading-[1.1] tracking-tight">
+            <span className="text-[#D31245]">K2</span>{" "}
+            <span className="text-[#C25915]">Educating</span>{" "}
+            <span className="text-[#B58500]">with</span>{" "}
+            <br className="hidden sm:block" /> 
+            <span className="text-[#207924]">Heart</span>{" "}
+            <span className="text-[#0D71A1]">and</span>{" "}
+            <span className="text-[#5B29C4]">Care</span>
           </h1>
 
           {/* 4 Colored Dots */}
@@ -47,10 +53,12 @@ export default function Hero() {
           {/* Button */}
           <div className="mt-8 sm:mt-10">
             <Link
-              href="/enroll"
+              href="https://www.rehablito.com/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex justify-center items-center bg-[#6542D0] text-white px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-transform hover:scale-105 shadow-[0_8px_20px_rgba(101,66,208,0.3)]"
             >
-              Enroll Your Kid
+              Powered by - <span className="text-[#FFD700] ml-1">Rehablito</span>
             </Link>
           </div>
 
@@ -98,7 +106,6 @@ export default function Hero() {
           <div className="relative w-[260px] h-[260px] sm:w-[380px] sm:h-[380px] lg:w-[460px] lg:h-[460px]">
             
             {/* ================= UPDATED: SOLID & THICKER RED CONNECTING ARC ================= */}
-            {/* border-dashed hata diya hai aur border-[4px] kar diya hai motaayi ke liye */}
             <motion.div 
               initial={{ opacity: 0, rotate: 0 }}
               animate={{ opacity: 1, rotate: 15 }}
@@ -112,7 +119,7 @@ export default function Hero() {
             {/* Center Image */}
             <div className="absolute inset-[8px] sm:inset-[10px] overflow-hidden rounded-full z-0">
               <Image
-                src="https://ik.imagekit.io/p1zilg8a6/k21.jpg?updatedAt=1782720979959" 
+                src="/k2.png" 
                 alt="Student"
                 fill
                 priority
